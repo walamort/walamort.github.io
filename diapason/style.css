@@ -5,3 +5,6 @@
 .neck-note{background:#1b1512c9;border-color:#c7c1b37a;box-shadow:0 1px 3px #000c,inset 0 1px 0 #ffffff20;font-size:12px;font-weight:600;border-width:1px}.neck-note.scale-note{background:#3b2b1be0;border-width:1px;border-color:#ebce9f}.neck-note.tonic{background:#dcb77ce8;color:#20140a;border-width:1px}.neck-scene{filter:drop-shadow(0 12px 10px #0005)}.fret-scroll{background:radial-gradient(ellipse at center,#3c3026 0,#191512 70%)}
 
 .neck-stage{position:relative}.neck-note.scale-playing{background:#e6f2df;color:#172119;outline:3px solid #96e5a9;box-shadow:0 0 18px #a5ffbc99;z-index:3}.neck-tools{margin-top:18px}#scaleNow{min-height:26px;color:#b9edc5;font-weight:700}
+
+.bass-lesson progress{width:100%;height:16px;accent-color:#ff7a1a}.bass-lesson [hidden]{display:none}.neck-note.lesson-hint{outline:3px dashed #ff7a1a;outline-offset:3px}.neck-note.lesson-found{outline:3px solid #a4edb7;outline-offset:3px;background:#225744;color:#fff}.bass-lesson #lessonHintText{color:#f7d5a6}.bass-lesson #lessonFeedback{min-height:3em}.bass-lesson h3:focus{outline:2px solid #ff7a1a;outline-offset:5px}
+
