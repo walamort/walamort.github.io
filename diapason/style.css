@@ -8,3 +8,5 @@
 
 .bass-lesson progress{width:100%;height:16px;accent-color:#ff7a1a}.bass-lesson [hidden]{display:none}.neck-note.lesson-hint{outline:3px dashed #ff7a1a;outline-offset:3px}.neck-note.lesson-found{outline:3px solid #a4edb7;outline-offset:3px;background:#225744;color:#fff}.bass-lesson #lessonHintText{color:#f7d5a6}.bass-lesson #lessonFeedback{min-height:3em}.bass-lesson h3:focus{outline:2px solid #ff7a1a;outline-offset:5px}
 
+label:has(> input[type="checkbox"]){display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}label:has(> input[type="checkbox"])>input[type="checkbox"]{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:#ff7a1a}@media(max-width:420px){.controls>button{flex:1 1 100%;width:100%}}
+
