@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const F=require('./core.js'),L=require('./lesson-core.js');
+const expected=[28,33,29,31,33];
+L.steps.forEach((s,i)=>{assert.equal(F.tunings.bass[s.string-1]+s.fret,expected[i]);assert(L.matches(i,s.string,s.fret));assert(!L.matches(i,s.string,s.fret+1));});
+assert.equal(F.tunings.bass[3]+5,F.tunings.bass[2]);assert(!L.matches(99,4,5));
+const ids=new Map();let stopped=0;
+function el(id){if(!ids.has(id))ids.set(id,{id,value:id==='fretInstrument'?'guitar':'',disabled:false,hidden:true,checked:false,listeners:{},classList:{add(){},remove(){}},addEventListener(t,fn){(this.listeners[t]??=[]).push(fn)},dispatchEvent(e){for(const fn of this.listeners[e.type]??[])fn(e)},click(){if(this.disabled)return;this.onclick?.();this.dispatchEvent({type:'click'})},focus(){this.focused=true},querySelectorAll(){return cells}});return ids.get(id)}
+const cells=F.board('bass').flat().map(n=>({dataset:{string:String(n.string),fret:String(n.fret)},classList:{names:new Set(),add(c){this.names.add(c)},remove(c){this.names.delete(c)}},closest(){return this}}));
+const docEvents={};const sandbox={window:{WalamortBassLesson:L,WalamortFretboard:F,WalamortSound:{stop(){stopped++}}},document:{getElementById:el,addEventListener(t,f){docEvents[t]=f}},Event:class{constructor(type){this.type=type}},Set};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/lesson.js','utf8'),sandbox);
+const choose=(s,f)=>el('fretBoard').dispatchEvent({type:'click',target:cells.find(x=>+x.dataset.string===s&&+x.dataset.fret===f)});
+el('lessonStart').click();assert.equal(el('fretInstrument').value,'bass');assert.equal(el('labels').checked,true);assert.equal(el('lessonBody').hidden,false);assert(el('lessonNext').disabled);
+choose(1,0);assert(el('lessonNext').disabled);assert.match(el('lessonFeedback').textContent,/intentar/);
+el('lessonHelp').click();assert.equal(cells.filter(c=>c.classList.names.has('lesson-hint')).length,1);
+L.steps.forEach((s,i)=>{choose(s.string,s.fret);assert.equal(el('lessonNext').disabled,false);assert.equal(el('lessonProgress').value,i+1);el('lessonNext').click()});
+assert.match(el('lessonFeedback').textContent,/Práctica terminada/);assert.match(el('lessonFeedback').textContent,/6 selecciones/);assert.match(el('lessonFeedback').textContent,/1 paso con ayuda/);assert.equal(el('lessonStart').disabled,false);
+el('lessonStart').click();el('fretInstrument').value='guitar';el('fretInstrument').dispatchEvent({type:'change'});assert.equal(el('lessonBody').hidden,true);
+el('lessonStart').click();el('beginFret').click();assert.equal(el('lessonBody').hidden,true);
+el('lessonStart').click();el('lessonExit').click();assert.equal(el('lessonBody').hidden,true);assert(stopped>0);
+vm.runInNewContext(fs.readFileSync(__dirname+'/lesson.js','utf8'),{document:{getElementById(){return null}}});
+const html=fs.readFileSync(__dirname+'/index.html','utf8');for(const file of ['core.js','lesson-core.js','lesson.js'])assert(html.includes('src="'+file));assert.equal((html.match(/id="bassLesson"/g)||[]).length,1);assert(!/localStorage|fetch\(|getUserMedia|XMLHttpRequest/.test(fs.readFileSync(__dirname+'/lesson.js','utf8')));
+console.log('PASS: five note/position targets, exact La unison, retries/hints/progress, completion and restart, change/mode cancellation, explicit exit/audio stop, optional absent panel, script wiring, no network/mic/storage.');
+console.log('LIMIT: DOM unit harness; real browser integration, accessibility, mobile layout and audio remain to verify.');
